@@ -1,23 +1,4 @@
-/*
- * SIMPLEC.cxx
- *
- * Copyright 2016 Jerome Lux <jlux@eduroam2058.univ-lr.fr>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
- * MA 02110-1301, USA.
- */
+
 
 #define NDEBUG
 #include <assert.h>
@@ -53,8 +34,7 @@
  * @param simpletol convergence threshold on the relative RMR.
  * @param maxit     maximum number of outer iterations.
  */
-SIMPLECSOLVER::SIMPLECSOLVER(double simpletol, int maxit) :
-                        maxit(maxit), simpletol(simpletol)
+SIMPLECSOLVER::SIMPLECSOLVER(double simpletol, int maxit) : maxit(maxit), simpletol(simpletol)
 {
     start = time(0);
 }
@@ -70,7 +50,7 @@ SIMPLECSOLVER::SIMPLECSOLVER(double simpletol, int maxit) :
  *
  * @param NSBase base class instance (geometry, solvers, kernels).
  */
-void SIMPLECSOLVER::Solve(NavierStokesBase & NSBase)
+void SIMPLECSOLVER::Solve(NavierStokesBase &NSBase)
 {
     bool convergence; // 'relax' was declared here but never used in SIMPLEC (only AssemblePressure uses it, which SIMPLEC does not call)
     double Q = 0, v_moy = 0, K = 0;
@@ -208,7 +188,7 @@ void SIMPLECSOLVER::Solve(NavierStokesBase & NSBase)
             NSBase.FieldsToImage(savefile, pvector, u, v, w);
         }
         NSBase.RelaxControl(true);
-    }// end of main loop
+    } // end of main loop
 
     NSBase.info_file << "Norm of the velocity field divergence: " << normdiv << std::endl;
     printf("Norm of the velocity field divergence: %g\n", normdiv);
