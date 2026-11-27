@@ -277,5 +277,12 @@ OMP_NUM_THREADS=8 ./NS3D sample.ini
 Use the number of physical cores (not hyper-threads) for best
 performance.
 
+## License
+
+NS3D is licensed under the Mozilla Public License, version 2.0 (MPL-2.0);
+see the [LICENSE](LICENSE) file for the full text.
+
+Copyright (c) 2016-2026 Jerome Lux
+
 ## Disclaimer 
 The methods documentation in `doc/`, the in-code docstrings and this README were written with the assistance of an AI language model (Qwen 3.8 27B).
