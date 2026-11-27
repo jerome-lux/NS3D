@@ -15,16 +15,24 @@
 #  Run:    ctest --output-on-failure
 # =====================================================================
 
-set(TEST_IMAGE_128 ${DATA_DIR}/spheres_128.vti)
-set(TEST_IMAGE_64  ${DATA_DIR}/spheres_64.vti)
+set(TEST_IMAGE_128   ${DATA_DIR}/spheres_128.vti)
+set(TEST_IMAGE_64    ${DATA_DIR}/spheres_64.vti)
+# Sparse random spheres of varying size, ~62.5% porosity (visualisation).
+# gen_random_spheres args: N target_porosity rmin rmax seed gap face_gap max_spheres
+set(TEST_IMAGE_RANDOM ${DATA_DIR}/spheres_random_128.vti)
+# A few large spheres that may straddle the boundary, ~63% porosity (visualisation).
+# gen_few_spheres args: N min_porosity max_porosity rmin rmax seed gap max_spheres
+set(TEST_IMAGE_FEW ${DATA_DIR}/spheres_few_64.vti)
 
 # --- build-time generation (idempotent) ------------------------------------
 add_custom_target(make_test_images
     COMMAND ${CMAKE_COMMAND} -E make_directory ${DATA_DIR}
     COMMAND $<TARGET_FILE:gen_spheres> ${TEST_IMAGE_128} 128 12 5
     COMMAND $<TARGET_FILE:gen_spheres> ${TEST_IMAGE_64}  64 8 3
-    DEPENDS gen_spheres
-    COMMENT "Generating test sphere images: spheres_128.vti, spheres_64.vti"
+    COMMAND $<TARGET_FILE:gen_random_spheres> ${TEST_IMAGE_RANDOM} 128 0.625 3 9 42 0 1 60000
+    COMMAND $<TARGET_FILE:gen_few_spheres> ${TEST_IMAGE_FEW} 64 0.60 0.65 14 24 3 1 40
+    DEPENDS gen_spheres gen_random_spheres gen_few_spheres
+    COMMENT "Generating test sphere images: spheres_128.vti, spheres_64.vti, spheres_random_128.vti, spheres_few_64.vti"
 )
 
 # --- test 1: (re)generate the images --------------------------------------
@@ -32,10 +40,18 @@ add_custom_target(make_test_images
 # cleaned. Images are written to absolute paths (CMAKE_SOURCE_DIR/data).
 add_test(NAME gen_spheres_image COMMAND gen_spheres ${TEST_IMAGE_128} 128 12 5)
 add_test(NAME gen_spheres_image_64 COMMAND gen_spheres ${TEST_IMAGE_64} 64 8 3)
+add_test(NAME gen_random_spheres_image COMMAND gen_random_spheres ${TEST_IMAGE_RANDOM} 128 0.625 3 9 42 0 1 60000)
+add_test(NAME gen_few_spheres_image COMMAND gen_few_spheres ${TEST_IMAGE_FEW} 64 0.60 0.65 14 24 3 1 40)
 set_tests_properties(gen_spheres_image PROPERTIES
     FIXTURES_SETUP  images
     WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
 set_tests_properties(gen_spheres_image_64 PROPERTIES
+    FIXTURES_SETUP  images
+    WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
+set_tests_properties(gen_random_spheres_image PROPERTIES
+    FIXTURES_SETUP  images
+    WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
+set_tests_properties(gen_few_spheres_image PROPERTIES
     FIXTURES_SETUP  images
     WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
 

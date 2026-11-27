@@ -3,8 +3,9 @@
 #
 #  C++ / CMake project (Eigen3, Blitz++, VTK) with a small test suite.
 #  Only build artifacts, editor/OS cruft and the *runtime outputs* of
-#  the solver are ignored. Sources (src/), the test image (data/) and
-#  the test configuration (tests/) are tracked.
+#  the solver are ignored. Sources (src/), the example images
+#  (examples/data/) and the test configuration (tests/) are tracked; the
+#  converged fields under examples/results/ are git-ignored (regenerable).
 # =====================================================================
 
 # --- build tree -------------------------------------------------------

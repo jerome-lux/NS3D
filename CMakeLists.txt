@@ -12,9 +12,10 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 # --- directory layout ---------------------------------------------------------
-set(SRC_DIR   ${CMAKE_SOURCE_DIR}/src)
-set(DATA_DIR  ${CMAKE_SOURCE_DIR}/data)
-set(TESTS_DIR ${CMAKE_SOURCE_DIR}/tests)
+set(SRC_DIR      ${CMAKE_SOURCE_DIR}/src)
+set(EXAMPLES_DIR ${CMAKE_SOURCE_DIR}/examples)   # image generators + example data/results/figs
+set(DATA_DIR     ${EXAMPLES_DIR}/data)           # committed example images
+set(TESTS_DIR    ${CMAKE_SOURCE_DIR}/tests)
 
 # --- dependencies --------------------------------------------------------------
 # Eigen3 (header only): the code uses the #include <eigen3/...> form,
@@ -95,14 +96,29 @@ add_executable(NS3D
     ${SRC_DIR}/vtkio.h
 )
 
-# Test-image generator (spheres, non-overlapping). Only needs the VTK I/O.
+# Example image generators (live in examples/, not src/ -- they are test utilities).
+# Each only needs the VTK I/O, which stays in src/.
 add_executable(gen_spheres
-    ${SRC_DIR}/gen_spheres.cxx
+    ${EXAMPLES_DIR}/gen_spheres.cxx
     ${SRC_DIR}/vtkio.cxx
     ${SRC_DIR}/vtkio.h
 )
 
-foreach(tgt NS3D gen_spheres)
+# Example image generator (dense random spheres of varying size, for visualisation).
+add_executable(gen_random_spheres
+    ${EXAMPLES_DIR}/gen_random_spheres.cxx
+    ${SRC_DIR}/vtkio.cxx
+    ${SRC_DIR}/vtkio.h
+)
+
+# Example image generator (a few large boundary-straddling spheres, for visualisation).
+add_executable(gen_few_spheres
+    ${EXAMPLES_DIR}/gen_few_spheres.cxx
+    ${SRC_DIR}/vtkio.cxx
+    ${SRC_DIR}/vtkio.h
+)
+
+foreach(tgt NS3D gen_spheres gen_random_spheres gen_few_spheres)
     target_include_directories(${tgt} PRIVATE ${NS3D_INCLUDES})
     target_link_libraries(${tgt} PRIVATE ${NS3D_LIBS})
 
