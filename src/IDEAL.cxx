@@ -189,6 +189,8 @@ void IDEALSOLVER::Solve(NavierStokesBase & NSBase)
             NSBase.old_RMR = NSBase.RMR;
         }
 
+        NSBase.log_file << it << ',' << Q << ',' << v_moy << ',' << NSBase.RMR << ',' << K << ',' << (NSBase.p_inlet - NSBase.p_outlet) / (NSBase.dx * (NSBase.pindex.shape()(0) - 2 * NSBase.border)) << ',' << normdiv << ',' << reldiv << ',' << velocityNorm << ", " << maxdiv << ", " << NSBase.usolver.iterations() << ',' << NSBase.vsolver.iterations() << ',' << NSBase.wsolver.iterations() << ',' << NSBase.psolver.iterations() << std::endl;
+
         // convergence check
         if (it > 1)
         {
